@@ -47,7 +47,7 @@ body.locked{overflow:hidden}
 @media(max-width:480px){.ticket{grid-template-columns:minmax(0,1fr)}.ticket .main{border-right:0;border-bottom:2px dashed #d9b9a9}.ticket .stub{border-radius:0 0 16px 16px;grid-template-columns:auto auto auto;gap:12px;justify-content:center}}
 </style>
 <div id="gate" role="dialog" aria-label="Vé vào rạp">
-  <form class="ticket" id="gateForm">
+  <form class="ticket" id="gateForm" onsubmit="return false">
     <div class="main">
       <small>Rạp chiếu riêng · Chỉ một khán giả</small>
       <h1>Suất chiếu đặc biệt</h1>
@@ -172,13 +172,11 @@ body.locked{overflow:hidden}
 .fr.last p{color:var(--soft);margin:0 0 16px;font-size:15px}
 .rec{display:inline-flex;align-items:center;gap:8px;color:#ff5a5a;font-weight:600}
 .rec i{width:12px;height:12px;border-radius:50%;background:#ff3b3b;animation:blink 1.2s infinite}
-.below{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;max-width:980px;margin:-34px auto 0;padding:0 20px;position:relative;z-index:2}
-@media(min-width:760px){.below{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
-.stamp{text-align:center;padding-top:44px}
-@media(min-width:760px){.stamp{text-align:left}}
+.below{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:980px;margin:-30px auto 0;padding:0 20px;position:relative;z-index:2}
+.stamp{text-align:center;order:2}
 .stamp .dt{color:var(--gold);font-size:15px}
 .stamp h3{font-size:clamp(26px,3.4vw,36px);color:#fff;margin-top:4px}
-.note{position:relative;justify-self:center;width:min(100%,440px);background:var(--note);color:#3b2412;padding:30px 26px 22px;border-radius:3px;box-shadow:0 18px 40px -18px #000,0 2px 0 #e9d9a2;transform:rotate(-2deg);font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:clamp(21px,2.6vw,25px);line-height:1.35;min-height:130px;background-image:repeating-linear-gradient(transparent 0 33px,#e8d89a 33px 34px);background-position:0 18px}
+.note{position:relative;order:1;width:min(100%,460px);background:var(--note);color:#3b2412;padding:30px 26px 22px;border-radius:3px;box-shadow:0 18px 40px -18px #000,0 2px 0 #e9d9a2;transform:rotate(-2deg);font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:clamp(21px,2.6vw,25px);line-height:1.35;min-height:130px;background-image:repeating-linear-gradient(transparent 0 33px,#e8d89a 33px 34px);background-position:0 18px}
 .note::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:#ff8fa3aa;transform:rotate(3deg);border-radius:2px}
 .note .heart{position:absolute;right:14px;bottom:8px;color:#e0485f;font-size:22px}
 .note.pop{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
@@ -337,7 +335,7 @@ const CONFIG = {
       { src: "img/08-2025-3.jpg", note: "Cafe vào 1 buổi chiều cuối tuần" },
       { src: "img/08-2025-4.jpg", note: "Đây là siêu em bé cute xing đẹp của anh" },
       { src: "img/08-2025-5.jpg", note: "Đây cũng là 1 chuyện lần đầu nữa" },
-      { src: "img/08-2025-6.jpg", note: "Anh là nhà vua, mà vua vẫn “sovo”"  },
+      { src: "img/08-2025-6.jpg", note: "Anh là nhà vua, mà vua vẫn “sovo”" },
       { src: "img/08-2025-8.jpg", note: "Mặc hanbok mà vẫn đáng yêu kiểu Việt Nam" },
       { src: "img/08-2025-7.jpg", note: "Bó hoa này là ngày a đặt cọc đó" } ]},
     { date: "20.11.2025", title: "Ngày đặc biệt", photos: [
@@ -347,7 +345,6 @@ const CONFIG = {
       { src: "img/12-them-01.jpg", note: "Em bé chụp hoa, còn anh chụp em bé" },
       { src: "img/12-them-02.jpg", note: "Nụ cười của người đáng iu" } ,
       { src: "img/12-them-03.jpg", note: "Đấy toàn bắt nạt anh" },
-      { src: "img/12-them-04.jpg", note: "Đẹp nhờ" },
       { src: "img/12-them-05.jpg", note: "Thuỷ cung nè" },
       { src: "img/12-them-06.jpg", note: "Còn đây là 1 quán cafe vin tệt" },
       { src: "img/12-them-07.jpg", note: "Vẫn chưa hiểu chúng mình tạo dáng gì haha" } ,
