@@ -259,7 +259,8 @@ const CONFIG = {
   startDate: "2023-12-20",      // ngày bắt đầu (yyyy-mm-dd) → mã vé = 20122023
   startTime: "00:00",           // giờ tỏ tình nếu nhớ, ví dụ "20:30"
   poster: "img/07-aodai.jpg",   // ảnh làm poster phim
-  music: "",                    // muốn có nhạc: bỏ file nhac.mp3 cạnh index.html rồi ghi "nhac.mp3"
+  music: "mylove.mp3",          // file nhạc đặt cạnh index.html, tên phải đúng y hệt
+  speed: 2,                     // số giây mỗi ảnh khi "Chiếu tự động" (nhỏ hơn = nhanh hơn)
 
   scenes: [
     { date: "20.12.2023", title: "Ngày anh tỏ tình",
@@ -326,19 +327,20 @@ $("vCode").textContent=PASS+"-∞";
 
 /* music */
 let audio=null;
-if(CONFIG.music){audio=new Audio(CONFIG.music);audio.loop=true;audio.addEventListener("error",()=>{$("music").style.display="none";audio=null})}
-$("music").addEventListener("click",()=>{if(!audio)return;if(audio.paused){audio.play().catch(()=>{});$("music").textContent="♪"}else{audio.pause();$("music").textContent="✕"}});
+if(CONFIG.music){audio=new Audio(CONFIG.music);audio.loop=true;audio.volume=.8;audio.addEventListener("error",()=>{$("music").style.display="none";audio=null});audio.addEventListener("play",()=>{$("music").textContent="♪"});audio.addEventListener("pause",()=>{$("music").textContent="▶"})}
+function music(){if(audio&&audio.paused)audio.play().then(()=>{$("music").style.display="block"}).catch(()=>{})}
+$("music").addEventListener("click",()=>{if(!audio)return;audio.paused?audio.play().catch(()=>{}):audio.pause()});
 
 /* gate + intro */
 const gate=$("gate");
 let seen=false;try{seen=sessionStorage.getItem("film3")==="1"}catch(e){}
-function enter(){gate.classList.add("gone");document.body.classList.remove("locked")}
+function enter(){gate.classList.add("gone");document.body.classList.remove("locked");if(audio){$("music").style.display="block";$("music").textContent="▶"}}
 if(seen)enter();else $("pw").focus();
 $("gateForm").addEventListener("submit",e=>{
   e.preventDefault();
   if($("pw").value.replace(/\D/g,"")!==PASS){$("err").textContent="Mã vé chưa đúng rồi, em nhớ lại ngày đó xem ♡";const t=gate.querySelector(".ticket");t.classList.remove("shake");void t.offsetWidth;t.classList.add("shake");return}
   try{sessionStorage.setItem("film3","1")}catch(e){}
-  if(audio){audio.play().catch(()=>{});$("music").style.display="block"}
+  music();
   enter();playIntro();
 });
 let introT=[];
@@ -388,7 +390,7 @@ $("next").addEventListener("click",()=>{stop();go(curK+1)});
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stop();go(curK+1);e.preventDefault()}if(e.key==="ArrowLeft"){stop();go(curK-1);e.preventDefault()}});
 let auto=null;
 function stop(){if(auto){clearInterval(auto);auto=null;$("play").textContent="▶ Chiếu tự động"}}
-$("play").addEventListener("click",()=>{if(auto){stop();return}$("play").textContent="❚❚ Dừng";if(curK>=frames.length-1)go(0);auto=setInterval(()=>{if(curK>=frames.length-1){stop();return}go(curK+1)},3800)});
+$("play").addEventListener("click",()=>{if(auto){stop();return}music();$("play").textContent="❚❚ Dừng";if(curK>=frames.length-1)go(0);auto=setInterval(()=>{if(curK>=frames.length-1){stop();return}go(curK+1)},Math.max(.8,+CONFIG.speed||2)*1000)});
 strip.addEventListener("pointerdown",stop);
 padStrip();setTimeout(()=>{padStrip();setCur(nearest())},60);frames.forEach(fr=>{const im=fr.querySelector("img");if(im)im.addEventListener("load",()=>{if(fr===frames[0])padStrip()})});addEventListener("resize",()=>{padStrip();go(curK<0?0:curK)});
 
