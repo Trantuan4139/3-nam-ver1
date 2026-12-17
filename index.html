@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ba năm bên nhau</title>
-<meta name="claude:search" content="Trang web kỷ niệm 3 năm yêu nhau dựng như một rạp chiếu phim riêng. Người xem nhập mã vé là ngày bắt đầu để vào rạp, màn nhung mở, đếm ngược 3-2-1, rồi xem một cuộn phim liền gồm mọi kỷ niệm theo thời gian, có phụ đề và chế độ chiếu tự động. Cuối phim có danh đề cuộn, cảnh sau credit là một lá thư và tấm vé xem trọn đời. Tông đen nhung, đỏ rèm và vàng đèn rạp.">
+<meta name="claude:search" content="Trang web kỷ niệm 3 năm yêu nhau dựng như một rạp chiếu phim riêng. Người xem nhập mã vé là ngày bắt đầu để vào rạp, màn nhung mở, đếm ngược 3-2-1, rồi xem một cuộn phim gồm mọi kỷ niệm theo thời gian. Mỗi ảnh có một mẩu giấy ghi chú viết tay đáng yêu, có chế độ chiếu tự động kèm nhạc. Cuối phim có danh đề, cảnh sau credit là lá thư và tấm vé xem trọn đời. Tông đen nhung, đỏ rèm và vàng ánh nến.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Be+Vietnam+Pro:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,700&family=Be+Vietnam+Pro:wght@400;600&family=Patrick+Hand&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--night:#0d0507;--velvet:#1c080d;--red:#9b1026;--red2:#5e0716;--gold:#f2c46d;--paper:#fff4e6;--ink:#f6e9e2;--soft:#c9a9a6;--sub:#fff3b8}
+:root{color-scheme:dark;--night:#0b0406;--velvet:#22080e;--red:#b3122e;--red2:#6a0918;--gold:#ffc56b;--paper:#fff4e6;--note:#fff6cf;--pink:#ff8fa3;--ink:#f6e9e2;--soft:#c9a9a6;--sub:#fff3b8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
-.script{font-family:"Dancing Script",cursive}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.hand{font-family:"Patrick Hand","Comic Sans MS",cursive}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible,input:focus-visible,img:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 body.locked{overflow:hidden}
+@keyframes fade{from{opacity:0}}
+@keyframes blink{50%{opacity:.2}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -25,12 +27,13 @@ body.locked{overflow:hidden}
 
 <!-- ===== VÉ VÀO RẠP ===== -->
 <style>
-#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#3a0c16,var(--night) 70%);transition:opacity .8s,visibility .8s}
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#46101c,var(--night) 70%);transition:opacity .8s,visibility .8s}
 #gate.gone{opacity:0;visibility:hidden}
-.ticket{width:min(100%,560px);display:grid;grid-template-columns:minmax(0,1fr) 120px;background:var(--paper);color:#2a0a10;border-radius:16px;box-shadow:0 30px 80px -20px #000}
-.ticket .main{padding:24px 22px 22px;border-right:2px dashed #d9b9a9;position:relative}
-.ticket .stub{display:grid;place-items:center;padding:14px;text-align:center;background:var(--red);color:var(--paper);border-radius:0 16px 16px 0;font-size:13px}
-.ticket .stub b{display:block;font:800 40px/1 "Playfair Display",serif;color:var(--gold)}
+.ticket{width:min(100%,560px);display:grid;grid-template-columns:minmax(0,1fr) 120px;background:var(--paper);color:#2a0a10;border-radius:16px;box-shadow:0 30px 80px -20px #000,0 0 0 1px #ffc56b55;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(-.4deg)}}
+.ticket .main{padding:24px 22px 22px;border-right:2px dashed #d9b9a9}
+.ticket .stub{display:grid;place-items:center;padding:14px;text-align:center;background:linear-gradient(160deg,var(--red),var(--red2));color:var(--paper);border-radius:0 16px 16px 0;font-size:13px}
+.ticket .stub b{display:block;font:800 44px/1 "Playfair Display",serif;color:var(--gold)}
 .ticket small{color:#8a5a55;font-size:13px}
 .ticket h1{font-size:clamp(28px,6vw,38px);margin:4px 0 14px;color:var(--red2)}
 .ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0 0 16px;font-size:14px}
@@ -39,9 +42,9 @@ body.locked{overflow:hidden}
 .ticket input{width:100%;margin-top:6px;font-size:22px;letter-spacing:.2em;text-align:center;padding:12px;border-radius:12px;border:2px solid #e3c5b6;background:#fff;color:#2a0a10}
 .ticket button{margin-top:12px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--red2);color:var(--paper);font-weight:600;font-size:17px;min-height:48px}
 #err{min-height:22px;margin-top:8px;font-size:14px;color:var(--red)}
-.shake{animation:shake .4s}
+.shake{animation:shake .4s!important}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@media(max-width:480px){.ticket{grid-template-columns:minmax(0,1fr)}.ticket .main{border-right:0;border-bottom:2px dashed #d9b9a9}.ticket .stub{border-radius:0 0 16px 16px;grid-template-columns:auto auto;gap:12px;justify-content:center}}
+@media(max-width:480px){.ticket{grid-template-columns:minmax(0,1fr)}.ticket .main{border-right:0;border-bottom:2px dashed #d9b9a9}.ticket .stub{border-radius:0 0 16px 16px;grid-template-columns:auto auto auto;gap:12px;justify-content:center}}
 </style>
 <div id="gate" role="dialog" aria-label="Vé vào rạp">
   <form class="ticket" id="gateForm">
@@ -49,7 +52,7 @@ body.locked{overflow:hidden}
       <small>Rạp chiếu riêng · Chỉ một khán giả</small>
       <h1>Suất chiếu đặc biệt</h1>
       <dl>
-        <dt>Phim</dt><dd id="tkFilm">Ba năm bên nhau</dd>
+        <dt>Phim</dt><dd>Ba năm bên nhau</dd>
         <dt>Khán giả</dt><dd id="tkGuest">Em bé</dd>
         <dt>Ghế</dt><dd>Ngay cạnh anh</dd>
       </dl>
@@ -64,8 +67,8 @@ body.locked{overflow:hidden}
 
 <!-- ===== MÀN NHUNG + ĐẾM NGƯỢC ===== -->
 <style>
-#intro{position:fixed;inset:0;z-index:55;pointer-events:none;display:none}
-#intro.run{display:block;pointer-events:auto}
+#intro{position:fixed;inset:0;z-index:55;display:none}
+#intro.run{display:block}
 .cur{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#6d0a1b 0 22px,#a3132c 22px 40px,#7a0c1f 40px 60px);box-shadow:inset 0 -60px 80px #0008;transition:transform 1.6s cubic-bezier(.7,0,.3,1)}
 .cur.l{left:0}.cur.r{right:0}
 #intro.open .cur.l{transform:translateX(-102%)}#intro.open .cur.r{transform:translateX(102%)}
@@ -76,8 +79,6 @@ body.locked{overflow:hidden}
 .ring::before{left:50%;top:-20%;bottom:-20%;width:2px}.ring::after{top:50%;left:-20%;right:-20%;height:2px}
 .ring b{font:800 clamp(90px,24vw,170px)/1 "Playfair Display",serif;color:#f4ece6}
 .skip{position:absolute;right:16px;bottom:16px;z-index:3;border:1px solid #ffffff55;background:#0006;border-radius:999px;padding:10px 18px;min-height:44px}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:45;opacity:.06;background:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px);animation:flick .2s steps(2) infinite}
-@keyframes flick{50%{opacity:.03;transform:translate(1px,-1px)}}
 </style>
 <div id="intro" aria-hidden="true">
   <div class="leader"><div class="ring" id="ring"><b id="num">3</b></div></div>
@@ -88,91 +89,134 @@ body.locked{overflow:hidden}
 
 <!-- ===== POSTER ===== -->
 <style>
-.poster{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:var(--velvet)}
-.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 24s ease-out both}
-@keyframes kb{from{transform:scale(1.12)}}
-.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d050722 0%,#0d050700 35%,#0d0507cc 70%,var(--night) 100%)}
-.pt{position:relative;z-index:1;text-align:center;padding:0 20px 46px}
+.poster{position:relative;min-height:100svh;overflow:hidden;background:var(--night);display:grid}
+.poster .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.45) saturate(1.3)}
+.poster::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 30%,#0b0406 85%);pointer-events:none}
+.bokeh{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle,#ffd99a 0,#ffc56b88 40%,transparent 70%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx,20px));opacity:0}}
+.pgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:0;max-width:1180px;width:100%;margin:0 auto;padding:0 20px 34px}
+.frame{display:none}
+.mob{position:absolute;inset:0;z-index:0}
+.mob img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.mob::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b040666 0%,transparent 25%,transparent 40%,#0b0406e6 72%,var(--night) 100%)}
+.pt{text-align:center}
 .pt .pre{color:var(--gold);font-size:15px}
-.pt h1{font-size:clamp(46px,10vw,104px);font-weight:800;color:#fff;margin:6px 0 10px;text-shadow:0 6px 40px #000}
-.pt .tag{font:italic 500 clamp(18px,2.6vw,24px)/1.35 "Playfair Display",serif;color:var(--paper);max-width:30ch;margin:0 auto 26px}
+.pt h1{font-size:clamp(54px,12vw,120px);font-weight:800;color:#fff;margin:6px 0 4px;text-shadow:0 6px 40px #000}
+.pt h1 em{display:block;font-style:italic;font-weight:700;color:var(--gold);font-size:.62em;margin-top:4px}
+.pt .say{display:inline-block;margin:14px 0 22px;font-weight:600;font-size:clamp(17px,2.2vw,21px);color:var(--sub);text-shadow:0 2px 0 #000,0 0 14px #000}
 .run{display:flex;justify-content:center;gap:clamp(12px,3vw,30px);flex-wrap:wrap}
-.run div{min-width:70px}
-.run b{display:block;font:600 clamp(30px,5.4vw,50px)/1 "Playfair Display",serif;color:#fff;font-variant-numeric:tabular-nums}
+.run div{min-width:66px}
+.run b{display:block;font:600 clamp(30px,5vw,46px)/1 "Playfair Display",serif;color:#fff;font-variant-numeric:tabular-nums}
 .run span{font-size:13px;color:var(--soft)}
-.billing{margin:26px auto 0;max-width:640px;font-size:14px;color:var(--soft);border-top:1px solid #ffffff22;padding-top:14px}
+.cta-row{display:flex;justify-content:center}
+.cta{margin-top:26px;border:0;border-radius:999px;background:var(--gold);color:#2a0a10;font-weight:600;font-size:18px;padding:16px 34px;min-height:54px;box-shadow:0 0 0 6px #ffc56b26,0 14px 40px -10px #ffc56b88;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px #ffc56b14,0 14px 40px -10px #ffc56baa}}
+.billing{margin:24px auto 0;max-width:620px;font-size:13px;color:var(--soft);border-top:1px solid #ffffff22;padding-top:12px}
 .billing b{color:var(--ink)}
-.hint{display:inline-block;margin-top:22px;color:var(--gold);text-decoration:none;font-size:15px;padding:10px}
+@media(min-width:900px){
+  .mob{display:none}
+  .pgrid{grid-template-columns:minmax(0,1fr) minmax(0,420px);align-content:center;align-items:center;gap:60px;padding:80px 20px}
+  .pt{text-align:left;order:1}
+  .run,.cta-row{justify-content:flex-start}
+  .billing{margin-left:0}
+  .frame{display:block;order:2;position:relative;border-radius:6px;padding:14px;background:#1a0a0e;box-shadow:0 40px 100px -30px #000,0 0 0 1px #ffc56b44;transform:rotate(1.5deg)}
+  .frame img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px}
+  .frame::before{content:"";position:absolute;inset:-14px;border-radius:12px;background:radial-gradient(circle,#ffd99a 0 3px,transparent 4px) 0 0/28px 28px;opacity:.75;z-index:-1;-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;padding:8px;animation:blink 1.6s infinite}
+}
 </style>
 <header class="poster" id="top">
-  <img id="posterImg" alt="">
-  <div class="pt">
-    <div class="pre" id="pre"></div>
-    <h1 id="title">Ba Năm Bên Nhau</h1>
-    <p class="tag" id="tag"></p>
-    <div class="run">
-      <div><b id="cD">0</b><span>ngày</span></div>
-      <div><b id="cH">00</b><span>giờ</span></div>
-      <div><b id="cM">00</b><span>phút</span></div>
-      <div><b id="cS">00</b><span>giây</span></div>
+  <img class="bg" id="pBg" alt="">
+  <div class="mob"><img id="pMob" alt=""></div>
+  <div class="bokeh" id="bokeh"></div>
+  <div class="pgrid">
+    <div class="pt">
+      <div class="pre" id="pre"></div>
+      <h1>Ba Năm<em>bên nhau</em></h1>
+      <span class="say" id="say"></span>
+      <div class="run">
+        <div><b id="cD">0</b><span>ngày</span></div>
+        <div><b id="cH">00</b><span>giờ</span></div>
+        <div><b id="cM">00</b><span>phút</span></div>
+        <div><b id="cS">00</b><span>giây</span></div>
+      </div>
+      <div class="cta-row"><button class="cta" id="cta">▶ Bắt đầu chiếu</button></div>
+      <div class="billing" id="billing"></div>
     </div>
-    <div class="billing" id="billing"></div>
-    <a class="hint" href="#film">Bắt đầu chiếu ↓</a>
+    <div class="frame"><img id="pImg" alt="Poster phim Ba năm bên nhau"></div>
   </div>
 </header>
 
-<!-- ===== CHUYỆN CỦA CHÚNG MÌNH (một cuộn phim) ===== -->
+<!-- ===== CUỘN PHIM ===== -->
 <style>
-#film{padding:80px 0 70px}
-.fh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-.fh h2{font-size:clamp(34px,6vw,58px);color:#fff}
-.fh .range{color:var(--gold);font-size:15px}
+#film{padding:70px 0 40px;background:linear-gradient(180deg,var(--night),#14060a 50%,var(--night))}
+.fh{display:flex;justify-content:space-between;align-items:end;gap:10px 16px;flex-wrap:wrap;margin-bottom:18px}
+.fh h2{font-size:clamp(36px,6vw,60px);color:#fff}
+.fh h2 em{font-style:italic;color:var(--gold)}
+.fh .range{color:var(--soft);font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 14px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid #ffffff26;background:#ffffff0d;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;color:var(--soft);transition:background .3s,color .3s}
+.chips button.on{background:var(--gold);color:#2a0a10;border-color:var(--gold);font-weight:600}
 .reel{position:relative;background:#050203;padding:26px 0;border-block:1px solid #ffffff14}
-.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#e9dccf 10px 22px,transparent 22px 34px);opacity:.55}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#e9dccf 10px 22px,transparent 22px 34px);opacity:.5}
 .reel::before{top:7px}.reel::after{bottom:7px}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.fr{position:relative;flex:none;margin:0;height:clamp(340px,66vh,580px);aspect-ratio:3/4;max-width:86vw;scroll-snap-align:center;background:#1a0b0f;border-radius:4px;overflow:hidden;cursor:zoom-in;opacity:.45;transition:opacity .5s}
-.fr.on{opacity:1}
+.fr{position:relative;flex:none;margin:0;height:clamp(300px,54vh,520px);aspect-ratio:3/4;max-width:84vw;scroll-snap-align:center;background:#1a0b0f;border-radius:4px;overflow:hidden;cursor:zoom-in;opacity:.35;filter:grayscale(.6);transform:scale(.94);transition:opacity .5s,filter .5s,transform .5s}
+.fr.on{opacity:1;filter:none;transform:none}
 .fr img{width:100%;height:100%;object-fit:cover;display:block}
-.fr .chip{position:absolute;left:10px;top:10px;background:#000a;color:var(--gold);font-size:13px;padding:4px 10px;border-radius:999px}
-.fr.last{display:grid;place-items:center;text-align:center;cursor:default;background:radial-gradient(ellipse at 50% 60%,#3a0c16,#0d0507 75%);padding:20px}
+.fr .chip{position:absolute;left:10px;top:10px;background:#000b;color:var(--gold);font-size:13px;padding:4px 10px;border-radius:999px}
+.fr.last{display:grid;place-items:center;text-align:center;cursor:default;background:radial-gradient(ellipse at 50% 60%,#46101c,#0b0406 75%);padding:20px}
 .fr.last b{display:block;font:800 clamp(40px,7vw,64px)/1 "Playfair Display",serif;color:#fff;margin:8px 0}
 .fr.last p{color:var(--soft);margin:0 0 16px;font-size:15px}
 .rec{display:inline-flex;align-items:center;gap:8px;color:#ff5a5a;font-weight:600}
 .rec i{width:12px;height:12px;border-radius:50%;background:#ff3b3b;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.2}}
-.cap{max-width:780px;margin:22px auto 0;padding:0 20px;text-align:center;min-height:120px}
-.cap .lbl{color:var(--soft);font-size:15px}
-.cap .lbl b{color:#fff;font:600 clamp(22px,3vw,28px)/1.3 "Playfair Display",serif;display:block;margin-top:2px}
-.subt{margin:10px 0 0;font-size:clamp(18px,2.4vw,22px);font-weight:600;color:var(--sub);text-shadow:0 2px 0 #000,0 0 12px #000;transition:opacity .3s}
-.ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
-.ctl button{min-width:44px;height:44px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff10;font-size:18px;padding:0 16px}
+.below{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;max-width:980px;margin:-34px auto 0;padding:0 20px;position:relative;z-index:2}
+@media(min-width:760px){.below{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.stamp{text-align:center;padding-top:44px}
+@media(min-width:760px){.stamp{text-align:left}}
+.stamp .dt{color:var(--gold);font-size:15px}
+.stamp h3{font-size:clamp(26px,3.4vw,36px);color:#fff;margin-top:4px}
+.note{position:relative;justify-self:center;width:min(100%,440px);background:var(--note);color:#3b2412;padding:30px 26px 22px;border-radius:3px;box-shadow:0 18px 40px -18px #000,0 2px 0 #e9d9a2;transform:rotate(-2deg);font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:clamp(21px,2.6vw,25px);line-height:1.35;min-height:130px;background-image:repeating-linear-gradient(transparent 0 33px,#e8d89a 33px 34px);background-position:0 18px}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:#ff8fa3aa;transform:rotate(3deg);border-radius:2px}
+.note .heart{position:absolute;right:14px;bottom:8px;color:#e0485f;font-size:22px}
+.note.pop{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:rotate(2deg) scale(.86);opacity:.3}}
+.ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.ctl button{min-width:48px;height:48px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff10;font-size:20px;padding:0 16px}
 .ctl .play{background:var(--gold);color:#2a0a10;border:0;font-weight:600;font-size:16px}
 .ctl .pos{color:var(--soft);font-size:14px;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.prog{max-width:780px;margin:14px auto 0;height:3px;background:#ffffff1a;border-radius:3px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.prog{max-width:720px;margin:14px auto 0;height:3px;background:#ffffff1a;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .4s}
+.sample{text-align:center;font-size:13px;color:#8d6a6a;margin:12px 0 0}
 </style>
 <section id="film">
-  <div class="wrap fh"><h2>Chuyện của chúng mình</h2><span class="range" id="range"></span></div>
+  <div class="wrap fh"><h2>Chuyện của <em>chúng mình</em></h2><span class="range" id="range"></span></div>
+  <div class="chips" id="chips"></div>
   <div class="reel"><div class="strip" id="strip" tabindex="0" aria-label="Cuộn phim kỷ niệm"></div></div>
-  <div class="cap" aria-live="polite"><div class="lbl" id="lbl"></div><p class="subt" id="subt"></p></div>
+  <div class="below">
+    <div class="stamp"><div class="dt" id="sDate"></div><h3 id="sTitle"></h3></div>
+    <div class="note" id="note" aria-live="polite"><span id="noteTx"></span><span class="heart">♥</span></div>
+  </div>
   <div class="ctl"><button id="prev" aria-label="Ảnh trước">‹</button><button class="play" id="play">▶ Chiếu tự động</button><button id="next" aria-label="Ảnh sau">›</button><span class="pos" id="pos"></span></div>
   <div class="prog"><i id="bar"></i></div>
+  <p class="sample">Ghi chú trên mỗi ảnh là bản mẫu, sửa trong CONFIG ở cuối file.</p>
 </section>
 
 <!-- ===== DANH ĐỀ ===== -->
 <style>
-.credits{background:#000;padding:70px 20px 40px;text-align:center}
-.creditBox{height:min(70vh,560px);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.credits{background:#000;padding:40px 20px 10px;text-align:center}
+.creditBox{height:min(52vh,420px);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
 .roll{position:absolute;left:0;right:0;top:100%}
-.credits.go .roll{animation:roll var(--dur,26s) linear forwards}
-@keyframes roll{to{transform:translateY(calc(-100% - min(70vh,560px)))}}
-.roll .r{margin:0 0 26px}
+.credits.go .roll{animation:roll 16s linear forwards}
+.credits.fast .roll{animation-duration:2.5s}
+@keyframes roll{to{transform:translateY(calc(-100% - min(52vh,420px)))}}
+.roll .r{margin:0 0 22px}
 .roll .k{display:block;color:var(--soft);font-size:14px}
-.roll .v{display:block;color:#fff;font:600 22px/1.3 "Playfair Display",serif}
-.roll .big{font:800 clamp(34px,6vw,54px)/1.1 "Playfair Display",serif;color:var(--gold);margin:0 0 40px}
-.ff{margin-top:18px;background:none;border:1px solid #ffffff33;border-radius:999px;padding:10px 18px;min-height:44px;color:var(--soft)}
+.roll .v{display:block;color:#fff;font:600 21px/1.3 "Playfair Display",serif}
+.roll .big{font:800 clamp(34px,6vw,54px)/1.1 "Playfair Display",serif;color:var(--gold);margin:0 0 34px}
+.ff{margin-top:10px;background:none;border:1px solid #ffffff33;border-radius:999px;padding:10px 18px;min-height:44px;color:var(--soft)}
 </style>
 <section class="credits" id="credits">
   <div class="creditBox"><div class="roll" id="roll"></div></div>
@@ -181,14 +225,13 @@ body.locked{overflow:hidden}
 
 <!-- ===== CẢNH SAU CREDIT ===== -->
 <style>
-.post{background:#000;text-align:center;padding:30px 20px 90px;display:none}
+.post{background:#000;text-align:center;padding:10px 20px 70px;display:none}
 .post.show{display:block;animation:fade 1.2s}
-@keyframes fade{from{opacity:0}}
-.post .wait{color:var(--soft);font-style:italic;font-family:"Playfair Display",serif;font-size:20px}
-.post .open{margin-top:18px;border:0;border-radius:999px;background:var(--gold);color:#2a0a10;font-weight:600;padding:14px 28px;min-height:48px;font-size:17px}
-.letter{display:none;max-width:680px;margin:30px auto 0;text-align:left;background:var(--paper);color:#2a0a10;border-radius:6px;padding:clamp(24px,5vw,48px);box-shadow:0 30px 80px -30px #000;font-size:17px;line-height:1.75}
+.post .wait{color:var(--soft);font-style:italic;font-family:"Playfair Display",serif;font-size:20px;margin:0}
+.post .open{margin-top:16px;border:0;border-radius:999px;background:var(--gold);color:#2a0a10;font-weight:600;padding:14px 28px;min-height:48px;font-size:17px}
+.letter{display:none;max-width:680px;margin:26px auto 0;text-align:left;background:var(--paper);color:#2a0a10;border-radius:6px;padding:clamp(24px,5vw,48px);box-shadow:0 30px 80px -30px #000;font-size:17px;line-height:1.75}
 .letter.show{display:block;animation:fade 1s}
-.letter p{margin:0 0 14px;min-height:1em}
+.letter p{margin:0 0 14px;min-height:1em;white-space:pre-line}
 .letter .hi,.letter .sign{font-family:"Dancing Script",cursive;font-size:32px;color:var(--red)}
 .letter .sign{text-align:right}
 .caret::after{content:"▍";color:var(--red);animation:blink .8s infinite}
@@ -203,21 +246,21 @@ body.locked{overflow:hidden}
 
 <!-- ===== PHẦN 2 ===== -->
 <style>
-.sequel{display:none;background:linear-gradient(180deg,#000,var(--red2) 120%);text-align:center;padding:90px 20px 110px}
+.sequel{display:none;background:linear-gradient(180deg,#000,var(--red2) 120%);text-align:center;padding:70px 20px 100px}
 .sequel.show{display:block;animation:fade 1.2s}
 .sequel .pre{color:var(--gold)}
 .sequel h2{font-size:clamp(38px,8vw,76px);color:#fff;margin:10px 0}
 .sequel p{color:var(--paper);opacity:.85;margin:0 auto 30px;max-width:44ch}
 .book{border:0;border-radius:999px;background:var(--gold);color:#2a0a10;font-weight:600;padding:16px 32px;min-height:52px;font-size:18px}
 .vip{display:none;margin:34px auto 0;width:min(100%,520px);background:var(--paper);color:#2a0a10;border-radius:16px;text-align:left;box-shadow:0 30px 80px -20px #000;overflow:hidden}
-.vip.show{display:block;animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
-@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.vip.show{display:block;animation:vpop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes vpop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
 .vip .top{background:var(--red);color:var(--paper);padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
 .vip .top b{font:800 22px "Playfair Display",serif}
 .vip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;padding:20px 22px;margin:0}
 .vip dt{color:#8a5a55;font-size:14px}.vip dd{margin:0;font-weight:600}
 .vip .bar{margin:0 22px 20px;height:46px;background:repeating-linear-gradient(90deg,#2a0a10 0 2px,transparent 2px 5px,#2a0a10 5px 6px,transparent 6px 9px,#2a0a10 9px 12px,transparent 12px 14px)}
-.heart{position:fixed;bottom:-40px;pointer-events:none;animation:up 3.4s ease-in forwards;z-index:70}
+.fly{position:fixed;bottom:-40px;pointer-events:none;animation:up 3.4s ease-in forwards;z-index:70}
 @keyframes up{to{transform:translateY(-112vh) rotate(25deg);opacity:0}}
 </style>
 <section class="sequel" id="sequel">
@@ -238,64 +281,101 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<!-- ===== XEM ẢNH LỚN ===== -->
+<!-- ===== XEM ẢNH LỚN + NHẠC ===== -->
 <style>
 #lb{position:fixed;inset:0;z-index:80;background:#000e;display:none;place-items:center;padding:20px}
 #lb.show{display:grid}
-#lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:4px}
+#lb figure{margin:0;display:grid;gap:14px;justify-items:center}
+#lb img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:4px}
+#lb figcaption{font-family:"Patrick Hand",cursive;font-size:22px;color:var(--note);text-align:center;max-width:40ch}
 #lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#0008;font-size:22px}
 #lbX{top:14px;right:14px}#lbP{left:10px;top:50%}#lbN{right:10px;top:50%}
 #music{position:fixed;right:14px;bottom:14px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#000a;display:none;font-size:18px}
 </style>
-<div id="lb" role="dialog" aria-label="Xem ảnh"><img id="lbImg" alt=""><button id="lbX" aria-label="Đóng">✕</button><button id="lbP" aria-label="Ảnh trước">‹</button><button id="lbN" aria-label="Ảnh sau">›</button></div>
+<div id="lb" role="dialog" aria-label="Xem ảnh"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button id="lbX" aria-label="Đóng">✕</button><button id="lbP" aria-label="Ảnh trước">‹</button><button id="lbN" aria-label="Ảnh sau">›</button></div>
 <button id="music" aria-label="Bật hoặc tắt nhạc">♪</button>
 
 <script>
 {
-/* ========== CONFIG — SỬA NỘI DUNG Ở ĐÂY ========== */
+/* ================== CONFIG — SỬA NỘI DUNG Ở ĐÂY ==================
+   Mỗi ảnh có dạng  { src: "img/ten-anh.jpg", note: "ghi chú của ảnh" }
+   Muốn thêm ảnh: chép 1 dòng như vậy, đổi tên ảnh và ghi chú.          */
 const CONFIG = {
   he: "Anh",
   she: "Em bé",
   startDate: "2023-12-20",      // ngày bắt đầu (yyyy-mm-dd) → mã vé = 20122023
   startTime: "00:00",           // giờ tỏ tình nếu nhớ, ví dụ "20:30"
-  poster: "img/07-aodai.jpg",   // ảnh làm poster phim
+  poster: "img/00-poster.jpg",  // ảnh đầu trang
+  posterLine: "Anh chỉ muốn em ở lại đây, cùng anh, thêm thật nhiều năm nữa.",
   music: "mylove.mp3",          // file nhạc đặt cạnh index.html, tên phải đúng y hệt
-  speed: 2,                     // số giây mỗi ảnh khi "Chiếu tự động" (nhỏ hơn = nhanh hơn)
+  speed: 2,                     // số giây mỗi ảnh khi "Chiếu tự động"
 
   scenes: [
-    { date: "20.12.2023", title: "Ngày anh tỏ tình",
-      sub: "Hôm ấy anh tỏ tình em bé. Và từ đó, bộ phim này bắt đầu.",
-      photos: ["img/01-totinh-1.jpg","img/01-totinh-2.jpg"] },
-    { date: "Tháng 1.2024", title: "Chuyến đi đầu tiên",
-      sub: "Chuyến đi đầu tiên trên danh nghĩa người yêu.",
-      photos: ["img/02-chuyendi.jpg"] },
-    { date: "Tháng 2.2024", title: "Hà Giang",
-      sub: "Ngay sau đó là Hà Giang. Những khúc cua đầu tiên mình đi cùng nhau.",
-      photos: ["img/03-hagiang-1.jpg","img/03-hagiang-2.jpg"] },
-    { date: "Tháng 3.2024", title: "Rạp phim và cà phê",
-      sub: "Tháng 3 mình đi xem phim, rồi đi cà phê luôn.",
-      photos: ["img/04-xemphim-1.jpg","img/04-xemphim-2.jpg","img/04-caphe.jpg"] },
-    { date: "Tháng 5.2024", title: "Cô Tô",
-      sub: "Tháng 5 thì đưa nhau ra Cô Tô chơi.",
-      photos: ["img/05-coto.jpg"] },
-    { date: "20.12.2024", title: "Tròn một năm",
-      sub: "Kỷ niệm tròn một năm: một bó hoa, một chiếc bánh nhỏ và một bữa tối.",
-      photos: ["img/06-1nam-1.jpg","img/06-1nam-2.jpg","img/06-1nam-3.jpg"] },
-    { date: "2025", title: "Lần đầu mặc áo dài đôi",
-      sub: "Lần đầu chụp bộ áo dài cùng em bé, ưng nhức nách.",
-      photos: ["img/07-aodai.jpg"] },
-    { date: "2025", title: "Tản mạn 2025",
-      sub: "Một năm rong ruổi khắp nơi, có cả một chuyến Hàn Quốc.",
-      photos: ["img/08-2025-1.jpg","img/08-2025-2.jpg","img/08-2025-3.jpg","img/08-2025-4.jpg","img/08-2025-5.jpg","img/08-2025-6.jpg","img/08-2025-7.jpg","img/08-2025-8.jpg"] },
-    { date: "20.11.2025", title: "Ngày Tí bị bỏ",
-      sub: "20/11/2025, ngày mà Tí bị bỏ. Huhu.",
-      photos: ["img/09-2011.jpg"] },
-    { date: "2026", title: "Lý Sơn",
-      sub: "Một bức ảnh đẹp trong chuyến đi Lý Sơn của chúng mình.",
-      photos: ["img/10-lyson.jpg"] },
-    { date: "13.09.2026", title: "999 ngày yêu nhau", special: 999,
-      sub: "Một mốc siêu đẹp, điểm nhấn của năm 2026.",
-      photos: ["img/11-999-1.jpg","img/11-999-2.jpg"] }
+    { date: "20.12.2023", title: "Ngày anh tỏ tình", photos: [
+      { src: "img/01-totinh-1.jpg", note: "Lần đầu nắm tay em, tim anh còn to hơn cả loa rạp" },
+      { src: "img/01-totinh-2.jpg", note: "Em bé nhận hoa rồi nha, cấm đổi ý đó!" } ]},
+    { date: "Tháng 1.2024", title: "Chuyến đi đầu tiên", photos: [
+      { src: "img/02-chuyendi.jpg", note: "Chuyến đi đầu tiên với danh nghĩa người yêu, ngại mà vui ghê" } ]},
+    { date: "Tháng 2.2024", title: "Hà Giang", photos: [
+      { src: "img/03-hagiang-1.jpg", note: "Em bé ngồi chỗ nào cũng thành ảnh đẹp" },
+      { src: "img/03-hagiang-2.jpg", note: "Đội mũ bảo hiểm vẫn xinh, lạ ghê" } ]},
+    { date: "Tháng 3.2024", title: "Rạp phim và cà phê", photos: [
+      { src: "img/04-xemphim-1.jpg", note: "Tim bằng tay, chụp bằng tim" },
+      { src: "img/04-xemphim-2.jpg", note: "Phim hay, nhưng người ngồi cạnh còn hay hơn" },
+      { src: "img/04-caphe.jpg", note: "Đi cà phê mà được thơm má, lời quá trời" } ]},
+    { date: "Tháng 5.2024", title: "Cô Tô", photos: [
+      { src: "img/05-coto.jpg", note: "Bầu trời Cô Tô có thêm một trái tim" } ]},
+    { date: "20.12.2024", title: "Tròn một năm", photos: [
+      { src: "img/06-1nam-1.jpg", note: "Bó hoa cho tròn một năm yêu em" },
+      { src: "img/06-1nam-2.jpg", note: "Bánh nhỏ xíu mà ngọt cả năm" },
+      { src: "img/06-1nam-3.jpg", note: "Ăn no rồi, yêu tiếp năm hai nha" } ]},
+    { date: "2025", title: "Áo dài đôi", photos: [
+      { src: "img/07-aodai.jpg", note: "Lần đầu mặc áo dài đôi, ưng nhức nách" } ]},
+    { date: "2025", title: "Tản mạn 2025", photos: [
+      { src: "img/08-2025-1.jpg", note: "Gió biển, nắng vàng, và em" },
+      { src: "img/08-2025-2.jpg", note: "Quàng khăn thổ cẩm vào là xinh hết nấc" },
+      { src: "img/08-2025-3.jpg", note: "Hai đứa cười tít cả mắt" },
+      { src: "img/08-2025-4.jpg", note: "Hoàng hôn đẹp thật, nhưng anh chỉ nhìn em" },
+      { src: "img/08-2025-5.jpg", note: "Tự tay làm bánh, hơi méo nhưng ngon" },
+      { src: "img/08-2025-6.jpg", note: "Hàn Quốc ơi, có công chúa đến chơi nè" },
+      { src: "img/08-2025-7.jpg", note: "Em bé ôm bó hoa to hơn cả mặt" },
+      { src: "img/08-2025-8.jpg", note: "Mặc hanbok mà vẫn đáng yêu kiểu Việt Nam" } ]},
+    { date: "20.11.2025", title: "Ngày Tí bị bỏ", photos: [
+      { src: "img/09-2011.jpg", note: "Ngày Tí bị bỏ, huhu. Nhưng ảnh vẫn đẹp nha" } ]},
+    /* ===== ẢNH MỚI, CHƯA CÓ NGÀY: điền date rồi cắt cả khối { ... }, dán vào đúng vị trí thời gian ===== */
+    { date: "", title: "Em bé chụp hoa", photos: [
+      { src: "img/12-them-01.jpg", note: "Em bé chụp hoa, còn anh chụp em bé" } ]},
+    { date: "", title: "Áo đôi", photos: [
+      { src: "img/12-them-02.jpg", note: "Lên đồ áo đôi, ra đường ai cũng biết là của nhau" } ]},
+    { date: "", title: "Đi chơi cuối tuần", photos: [
+      { src: "img/12-them-03.jpg", note: "Anh thì nghiêm túc, em bé thì nhăn mặt, đúng combo" } ]},
+    { date: "", title: "Lên núi", photos: [
+      { src: "img/12-them-04.jpg", note: "Núi lộng gió, nhưng em vẫn là điểm đẹp nhất" } ]},
+    { date: "", title: "Thủy cung", photos: [
+      { src: "img/12-them-05.jpg", note: "Đi thủy cung mà anh chỉ ngắm một con cá xinh nhất" } ]},
+    { date: "", title: "Trốn ống kính", photos: [
+      { src: "img/12-them-06.jpg", note: "Chụp chung mà em cứ trốn, anh bắt được rồi nha" } ]},
+    { date: "", title: "Tạo dáng", photos: [
+      { src: "img/12-them-07.jpg", note: "Hai đứa tạo dáng như idol, chỉ thiếu nhạc nền" } ]},
+    { date: "", title: "Áo đỏ", photos: [
+      { src: "img/12-them-08.jpg", note: "Áo đỏ rực rỡ, cười tươi như ngày vui" } ]},
+    { date: "", title: "Gấu bông", photos: [
+      { src: "img/12-them-09.jpg", note: "Gấu bông thêm một con, người yêu vẫn chỉ một" } ]},
+    { date: "", title: "Biển", photos: [
+      { src: "img/12-them-10.jpg", note: "Ai cho em làm tai thỏ trên đầu anh vậy hả" },
+      { src: "img/12-them-11.jpg", note: "Biển xanh, gió mát, anh chu môi chờ thơm" } ]},
+    { date: "", title: "Thiên thần và thỏ hồng", photos: [
+      { src: "img/12-them-12.jpg", note: "Một thiên thần, một chú thỏ hồng, đố biết ai là ai" } ]},
+    { date: "", title: "Leo núi", photos: [
+      { src: "img/12-them-13.jpg", note: "Leo núi mệt xỉu mà em vẫn tạo dáng được" } ]},
+    { date: "", title: "Happy Anniversary", photos: [
+      { src: "img/12-them-14.jpg", note: "Happy Anniversary, bàn này của riêng hai đứa mình" } ]},
+    /* ===== HẾT PHẦN ẢNH MỚI ===== */
+    { date: "2026", title: "Lý Sơn", photos: [
+      { src: "img/10-lyson.jpg", note: "Lý Sơn, chiếc xe máy, và cái giơ tay chiến thắng" } ]},
+    { date: "13.09.2026", title: "999 ngày yêu nhau", special: true, photos: [
+      { src: "img/11-999-1.jpg", note: "Thiệp mời riêng cho em, cho ngày thứ 999" },
+      { src: "img/11-999-2.jpg", note: "999 ngày, và một bó hồng đỏ" } ]}
   ],
 
   // Lá thư — hiện ở "cảnh sau credit". Dòng đầu là lời chào, dòng cuối là lời ký.
@@ -306,7 +386,7 @@ const CONFIG = {
     "Yêu em,"
   ]
 };
-/* ================================================== */
+/* ================================================================== */
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -314,24 +394,27 @@ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const [Y,M,D]=CONFIG.startDate.split("-");
 const PASS=D+M+Y;
 const start=new Date(+Y,+M-1,+D,...CONFIG.startTime.split(":").map(Number));
-const dayNo=()=>Math.max(0,Math.floor((Date.now()-start)/864e5));
+const days=()=>Math.max(0,Math.floor((Date.now()-start)/864e5));
+const pad=n=>String(n).padStart(2,"0");
 
-/* text fill */
+/* chữ */
 $("tkGuest").textContent=CONFIG.she;
 $("pre").textContent=CONFIG.he+" & "+CONFIG.she+" trình chiếu";
-$("tag").textContent="Một bộ phim không có kịch bản, quay suốt "+dayNo().toLocaleString("vi-VN")+" ngày, và vẫn đang chiếu.";
-$("billing").innerHTML=`Đạo diễn <b>${esc(CONFIG.he)}</b> · Nữ chính <b>${esc(CONFIG.she)}</b> · Khởi chiếu <b>${D}.${M}.${Y}</b>`;
-$("posterImg").src=CONFIG.poster;
-$("vGuest").textContent=CONFIG.she;
-$("vCode").textContent=PASS+"-∞";
+$("say").textContent=CONFIG.posterLine;
+$("billing").innerHTML=`Đạo diễn <b>${esc(CONFIG.he)}</b> · Nữ chính <b>${esc(CONFIG.she)}</b> · Khởi chiếu <b>${D}.${M}.${Y}</b> · Thời lượng <b>${days().toLocaleString("vi-VN")} ngày</b> và vẫn đang chiếu`;
+["pBg","pMob","pImg"].forEach(id=>$(id).src=CONFIG.poster);
+$("vGuest").textContent=CONFIG.she;$("vCode").textContent=PASS+"-∞";
 
-/* music */
+/* ánh nến bay */
+if(!reduce)$("bokeh").innerHTML=Array.from({length:22},(_,i)=>{const s=4+Math.random()*14;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.3+Math.random()*.6).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s"></i>`}).join("");
+
+/* nhạc */
 let audio=null;
-if(CONFIG.music){audio=new Audio(CONFIG.music);audio.loop=true;audio.volume=.8;audio.addEventListener("error",()=>{$("music").style.display="none";audio=null});audio.addEventListener("play",()=>{$("music").textContent="♪"});audio.addEventListener("pause",()=>{$("music").textContent="▶"})}
-function music(){if(audio&&audio.paused)audio.play().then(()=>{$("music").style.display="block"}).catch(()=>{})}
-$("music").addEventListener("click",()=>{if(!audio)return;audio.paused?audio.play().catch(()=>{}):audio.pause()});
+if(CONFIG.music){audio=new Audio(CONFIG.music);audio.loop=true;audio.volume=.8;audio.addEventListener("error",()=>{$("music").style.display="none";audio=null});audio.addEventListener("play",()=>$("music").textContent="♪");audio.addEventListener("pause",()=>$("music").textContent="▶")}
+function music(){if(audio&&audio.paused)audio.play().then(()=>$("music").style.display="block").catch(()=>{})}
+$("music").addEventListener("click",()=>{if(audio)audio.paused?audio.play().catch(()=>{}):audio.pause()});
 
-/* gate + intro */
+/* vé + màn nhung */
 const gate=$("gate");
 let seen=false;try{seen=sessionStorage.getItem("film3")==="1"}catch(e){}
 function enter(){gate.classList.add("gone");document.body.classList.remove("locked");if(audio){$("music").style.display="block";$("music").textContent="▶"}}
@@ -340,8 +423,7 @@ $("gateForm").addEventListener("submit",e=>{
   e.preventDefault();
   if($("pw").value.replace(/\D/g,"")!==PASS){$("err").textContent="Mã vé chưa đúng rồi, em nhớ lại ngày đó xem ♡";const t=gate.querySelector(".ticket");t.classList.remove("shake");void t.offsetWidth;t.classList.add("shake");return}
   try{sessionStorage.setItem("film3","1")}catch(e){}
-  music();
-  enter();playIntro();
+  music();enter();playIntro();
 });
 let introT=[];
 function endIntro(){introT.forEach(clearTimeout);$("intro").classList.remove("run");burst(16)}
@@ -352,92 +434,99 @@ function playIntro(){
   [3,2,1].forEach((n,i)=>introT.push(setTimeout(()=>{$("num").textContent=n;sweep()},1900+i*950)));
   introT.push(setTimeout(endIntro,1900+3*950));
 }
-function sweep(){const r=$("ring");let a=0;const t0=performance.now();(function f(t){a=Math.min(360,(t-t0)/900*360);r.style.setProperty("--a",a+"deg");if(a<360)requestAnimationFrame(f)})(t0)}
+function sweep(){const r=$("ring"),t0=performance.now();(function f(t){const a=Math.min(360,(t-t0)/900*360);r.style.setProperty("--a",a+"deg");if(a<360)requestAnimationFrame(f)})(t0)}
 $("skip").addEventListener("click",endIntro);
 
-/* counter */
-const pad=n=>String(n).padStart(2,"0");
+/* bộ đếm */
 function tick(){let s=Math.max(0,Math.floor((Date.now()-start)/1000));$("cD").textContent=Math.floor(s/86400).toLocaleString("vi-VN");s%=86400;$("cH").textContent=pad(Math.floor(s/3600));s%=3600;$("cM").textContent=pad(Math.floor(s/60));$("cS").textContent=pad(s%60)}
 tick();setInterval(tick,1000);
 
 /* cuộn phim */
 const S=CONFIG.scenes;
-const F=[];S.forEach((sc,i)=>sc.photos.forEach((p,j)=>F.push({p,i,j})));
+const F=[];S.forEach((sc,i)=>sc.photos.forEach((p,j)=>F.push({src:typeof p==="string"?p:p.src,note:(typeof p==="string"?"":p.note)||"",i,j})));
 const strip=$("strip");
-$("range").textContent=D+"."+M+"."+Y+" — hôm nay";
-strip.innerHTML=F.map((f,k)=>{const sc=S[f.i];return `<figure class="fr" data-k="${k}"><img src="${esc(f.p)}" alt="${esc(sc.title)}" loading="lazy">${f.j===0?`<span class="chip">${esc(sc.date)}</span>`:""}</figure>`}).join("")+
+$("range").textContent=D+"."+M+"."+Y+" — hôm nay · "+F.length+" khung hình";
+strip.innerHTML=F.map((f,k)=>`<figure class="fr" data-k="${k}"><img src="${esc(f.src)}" alt="${esc(S[f.i].title)}" loading="lazy">${f.j===0&&S[f.i].date?`<span class="chip">${esc(S[f.i].date)}</span>`:""}</figure>`).join("")+
  `<figure class="fr last" data-k="${F.length}"><div><span style="color:var(--gold)">Hôm nay</span><b>Ba năm</b><p>Khung hình này chưa có ảnh, vì mình đang cùng nhau quay nó.</p><span class="rec"><i></i>Đang quay</span></div></figure>`;
+const firstOf=S.map((_,i)=>F.findIndex(f=>f.i===i));
+$("chips").innerHTML=S.map((sc,i)=>`<button data-k="${firstOf[i]}">${esc(sc.title)}</button>`).join("")+`<button data-k="${F.length}">Hôm nay</button>`;
+const chips=[...$("chips").children];
 const frames=[...strip.querySelectorAll(".fr")];
-frames.forEach(fr=>{const im=fr.querySelector("img");if(!im)return;const set=()=>{if(im.naturalWidth)fr.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight};im.complete?set():im.addEventListener("load",set)});
+frames.forEach(fr=>{const im=fr.querySelector("img");if(!im)return;const set=()=>{if(im.naturalWidth)fr.style.aspectRatio=im.naturalWidth+"/"+im.naturalHeight;if(fr===frames[0])padStrip()};im.complete?set():im.addEventListener("load",set)});
+function padStrip(){const w=strip.clientWidth;strip.style.paddingLeft=Math.max(20,(w-frames[0].offsetWidth)/2)+"px";strip.style.paddingRight=Math.max(20,(w-frames[frames.length-1].offsetWidth)/2)+"px"}
 let curK=-1,shown999=false;
 function setCur(k){
   if(k===curK)return;curK=k;
   frames.forEach((fr,i)=>fr.classList.toggle("on",i===k));
   $("pos").textContent=(k+1)+" / "+frames.length;
   $("bar").style.width=((k+1)/frames.length*100)+"%";
-  if(k>=F.length){$("lbl").innerHTML="Hôm nay<b>Ba năm bên nhau</b>";$("subt").textContent="Và bộ phim này vẫn đang chiếu.";return}
-  const sc=S[F[k].i];
-  $("lbl").innerHTML=`${esc(sc.date)}<b>${esc(sc.title)}</b>`;
-  $("subt").textContent=sc.sub;
-  if(sc.special&&!shown999){shown999=true;burst(30)}
+  const si=k>=F.length?S.length:F[k].i;
+  chips.forEach((c,i)=>c.classList.toggle("on",i===si));
+  const on=chips[si];if(on)$("chips").scrollTo({left:on.offsetLeft-$("chips").clientWidth/2+on.offsetWidth/2,behavior:reduce?"auto":"smooth"});
+  if(k>=F.length){$("sDate").textContent="Hôm nay";$("sTitle").textContent="Ba năm bên nhau";$("noteTx").textContent="Và bộ phim này vẫn đang chiếu, mỗi ngày một cảnh mới.";}
+  else{const sc=S[F[k].i];$("sDate").textContent=sc.date;$("sTitle").textContent=sc.title;$("noteTx").textContent=F[k].note;if(sc.special&&!shown999){shown999=true;burst(30)}}
+  const n=$("note");n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop");
+  if(k===frames.length-1&&auto){stop();setTimeout(()=>$("credits").scrollIntoView({behavior:reduce?"auto":"smooth"}),1400)}
 }
-function nearest(){const c=strip.scrollLeft+strip.clientWidth/2;let best=0,d=1e9;frames.forEach((fr,i)=>{const m=fr.offsetLeft+fr.offsetWidth/2,x=Math.abs(m-c);if(x<d){d=x;best=i}});return best}
-let lockUntil=0,deb=0;strip.addEventListener("scroll",()=>{clearTimeout(deb);deb=setTimeout(()=>{if(Date.now()>lockUntil)setCur(nearest())},120)});
-function padStrip(){const a=frames[0].offsetWidth,z=frames[frames.length-1].offsetWidth,w=strip.clientWidth;strip.style.paddingLeft=Math.max(20,(w-a)/2)+"px";strip.style.paddingRight=Math.max(20,(w-z)/2)+"px"}
+function nearest(){const c=strip.scrollLeft+strip.clientWidth/2;let best=0,d=1e9;frames.forEach((fr,i)=>{const x=Math.abs(fr.offsetLeft+fr.offsetWidth/2-c);if(x<d){d=x;best=i}});return best}
+let lockUntil=0,deb=0;
+strip.addEventListener("scroll",()=>{clearTimeout(deb);deb=setTimeout(()=>{if(Date.now()>lockUntil)setCur(nearest())},120)});
 function go(k){k=Math.max(0,Math.min(frames.length-1,k));lockUntil=Date.now()+700;const fr=frames[k];strip.scrollTo({left:fr.offsetLeft+fr.offsetWidth/2-strip.clientWidth/2,behavior:reduce?"auto":"smooth"});setCur(k)}
 $("prev").addEventListener("click",()=>{stop();go(curK-1)});
 $("next").addEventListener("click",()=>{stop();go(curK+1)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();go(+b.dataset.k)}});
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stop();go(curK+1);e.preventDefault()}if(e.key==="ArrowLeft"){stop();go(curK-1);e.preventDefault()}});
 let auto=null;
 function stop(){if(auto){clearInterval(auto);auto=null;$("play").textContent="▶ Chiếu tự động"}}
-$("play").addEventListener("click",()=>{if(auto){stop();return}music();$("play").textContent="❚❚ Dừng";if(curK>=frames.length-1)go(0);auto=setInterval(()=>{if(curK>=frames.length-1){stop();return}go(curK+1)},Math.max(.8,+CONFIG.speed||2)*1000)});
+function startAuto(){if(auto)return;music();$("play").textContent="❚❚ Dừng";if(curK>=frames.length-1)go(0);auto=setInterval(()=>go(curK+1),Math.max(.8,+CONFIG.speed||2)*1000)}
+$("play").addEventListener("click",()=>auto?stop():startAuto());
 strip.addEventListener("pointerdown",stop);
-padStrip();setTimeout(()=>{padStrip();setCur(nearest())},60);frames.forEach(fr=>{const im=fr.querySelector("img");if(im)im.addEventListener("load",()=>{if(fr===frames[0])padStrip()})});addEventListener("resize",()=>{padStrip();go(curK<0?0:curK)});
+$("cta").addEventListener("click",()=>{$("film").scrollIntoView({behavior:reduce?"auto":"smooth"});go(0);setTimeout(startAuto,900)});
+padStrip();setTimeout(()=>{padStrip();setCur(nearest())},60);
+addEventListener("resize",()=>{padStrip();go(curK<0?0:curK)});
 
 /* xem ảnh lớn */
 let lk=0;
-function show(){const f=F[lk];$("lbImg").src=f.p;$("lbImg").alt=S[f.i].title}
+function show(){const f=F[lk];$("lbImg").src=f.src;$("lbImg").alt=S[f.i].title;$("lbCap").textContent=f.note}
 function step(d){lk=(lk+d+F.length)%F.length;show()}
-strip.addEventListener("click",e=>{const fr=e.target.closest(".fr");if(!fr||fr.classList.contains("last"))return;const k=+fr.dataset.k;if(k!==curK){go(k);return}stop();lk=k;show();$("lb").classList.add("show")});
+strip.addEventListener("click",e=>{const fr=e.target.closest(".fr");if(!fr||fr.classList.contains("last"))return;const k=+fr.dataset.k;if(k!==curK){stop();go(k);return}stop();lk=k;show();$("lb").classList.add("show")});
 $("lbX").addEventListener("click",()=>$("lb").classList.remove("show"));
 $("lb").addEventListener("click",e=>{if(e.target.id==="lb")$("lb").classList.remove("show")});
 $("lbP").addEventListener("click",()=>step(-1));$("lbN").addEventListener("click",()=>step(1));
 document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("show"))return;if(e.key==="Escape")$("lb").classList.remove("show");if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 
-/* credits */
-const places=["Hà Nội","Hà Giang","Cô Tô","Hàn Quốc","Lý Sơn","và những quán cà phê quen"];
-const rows=[["big","Ba Năm Bên Nhau"],["Đạo diễn",CONFIG.he],["Nữ chính",CONFIG.she],["Nam chính",CONFIG.he],["Bối cảnh",places.join(" · ")],["Số khung hình",F.length+" khung hình, "+S.length+" kỷ niệm"],["Thời lượng",dayNo().toLocaleString("vi-VN")+" ngày và vẫn tiếp tục"],["Nhạc nền","Tiếng cười của em"],["Kỹ xảo","Không có. Tất cả đều là thật."],["Diễn viên đóng thế","Không cần. Em là duy nhất."],["Phục trang","Áo dài, hanbok, mũ bảo hiểm Hà Giang"],["Tài trợ chính","Những lần giận rồi làm lành"],["Cảm ơn đặc biệt","Em, vì đã nói có vào ngày "+D+"."+M+"."+Y]];
+/* danh đề */
+const rows=[["big","Ba Năm Bên Nhau"],["Đạo diễn",CONFIG.he],["Nữ chính",CONFIG.she],["Nam chính",CONFIG.he],["Bối cảnh","Hà Nội · Hà Giang · Cô Tô · Hàn Quốc · Lý Sơn · và những quán cà phê quen"],["Số khung hình",F.length+" khung hình, "+S.length+" kỷ niệm"],["Thời lượng",days().toLocaleString("vi-VN")+" ngày và vẫn tiếp tục"],["Nhạc nền","Tiếng cười của em"],["Kỹ xảo","Không có. Tất cả đều là thật."],["Diễn viên đóng thế","Không cần. Em là duy nhất."],["Phục trang","Áo dài, hanbok, mũ bảo hiểm Hà Giang"],["Tài trợ chính","Những lần giận rồi làm lành"],["Cảm ơn đặc biệt","Em, vì đã nói có vào ngày "+D+"."+M+"."+Y]];
 $("roll").innerHTML=rows.map(r=>r[0]==="big"?`<div class="r big">${esc(r[1])}</div>`:`<div class="r"><span class="k">${esc(r[0])}</span><span class="v">${esc(r[1])}</span></div>`).join("");
 let credDone=false;
-function afterCredits(){if(credDone)return;credDone=true;$("ff").style.display="none";$("post").classList.add("show")}
-const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){cio.disconnect();if(reduce){afterCredits();return}$("credits").classList.add("go")}},{threshold:.5});
+function afterCredits(){if(credDone)return;credDone=true;$("ff").style.display="none";$("credits").querySelector(".creditBox").style.display="none";$("credits").style.padding="20px 0 0";$("post").classList.add("show");setTimeout(()=>$("post").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}),300)}
+const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){cio.disconnect();if(reduce){afterCredits();return}$("credits").classList.add("go")}},{threshold:.4});
 cio.observe($("credits"));
 $("roll").addEventListener("animationend",afterCredits);
-$("ff").addEventListener("click",()=>{$("roll").style.setProperty("animation-duration","3s");$("credits").classList.add("go");$("roll").style.animationDuration="3s";setTimeout(afterCredits,3100)});
+$("ff").addEventListener("click",()=>{$("credits").classList.add("go","fast");setTimeout(afterCredits,2700)});
 
-/* letter */
+/* thư */
 const L=CONFIG.letter;let typing=null;
 function buildLetter(full){
   const el=$("letter");el.innerHTML=`<p class="hi"></p>`+L.slice(1,-1).map(()=>"<p></p>").join("")+`<p class="sign"></p>`;
   const ps=[...el.querySelectorAll("p")],texts=[L[0],...L.slice(1,-1),L[L.length-1]+"\n"+CONFIG.he];
-  if(full||reduce){ps.forEach((p,i)=>{p.textContent=texts[i];p.style.whiteSpace="pre-line"});$("letterAll").style.display="none";$("sequel").classList.add("show");return}
+  const done=()=>{$("letterAll").style.display="none";$("sequel").classList.add("show")};
+  if(full||reduce){ps.forEach((p,i)=>p.textContent=texts[i]);done();return}
   let i=0,j=0;
-  typing=setInterval(()=>{
-    const p=ps[i];p.style.whiteSpace="pre-line";p.classList.add("caret");p.textContent=texts[i].slice(0,++j);
-    if(j>=texts[i].length){p.classList.remove("caret");i++;j=0;if(i>=ps.length){clearInterval(typing);$("letterAll").style.display="none";$("sequel").classList.add("show")}}
-  },32);
+  typing=setInterval(()=>{const p=ps[i];p.classList.add("caret");p.textContent=texts[i].slice(0,++j);
+    if(j>=texts[i].length){p.classList.remove("caret");i++;j=0;if(i>=ps.length){clearInterval(typing);done()}}},32);
 }
 $("openLetter").addEventListener("click",()=>{$("openLetter").style.display="none";$("letter").classList.add("show");$("letterAll").style.display="block";buildLetter(false);burst(10)});
 $("letterAll").addEventListener("click",()=>{clearInterval(typing);buildLetter(true)});
 
-/* sequel */
+/* phần 2 */
 $("book").addEventListener("click",()=>{$("book").style.display="none";$("vip").classList.add("show");burst(50)});
 
 function burst(n){
   if(reduce)return;
-  for(let i=0;i<n;i++){const h=document.createElement("span");h.className="heart";h.textContent="♥";
+  for(let i=0;i<n;i++){const h=document.createElement("span");h.className="fly";h.textContent="♥";
     h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*28)+"px";h.style.animationDelay=(Math.random()*1.2)+"s";
-    h.style.color=["#ff5a6e","#f2c46d","#fff4e6","#ff8fa3"][i%4];document.body.appendChild(h);setTimeout(()=>h.remove(),4800)}
+    h.style.color=["#ff5a6e","#ffc56b","#fff4e6","#ff8fa3"][i%4];document.body.appendChild(h);setTimeout(()=>h.remove(),4800)}
 }
 }
 </script>
